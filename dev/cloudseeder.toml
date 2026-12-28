@@ -1,0 +1,2 @@
+prefix = "dev"
+templates_dir = "examples/templates"

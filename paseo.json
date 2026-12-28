@@ -1,0 +1,34 @@
+{
+  "worktree": {
+    "setup": "./scripts/setup-worktree",
+    "servicePorts": {
+      "portScript": "./scripts/bindport-port"
+    }
+  },
+  "scripts": {
+    "server": {
+      "type": "service",
+      "command": "bindport run server"
+    },
+    "check": {
+      "command": "mise exec -- cargo fmt --all -- --check && mise exec -- cargo clippy --all-targets --locked -- -D warnings && mise exec -- actionlint && mise exec -- cargo test --all-targets --locked"
+    },
+    "coverage": {
+      "command": "mise exec -- cargo llvm-cov --all-targets --locked --summary-only --fail-under-lines 90"
+    }
+  },
+  "metadataGeneration": {
+    "title": {
+      "instructions": "Name the area first (config, templates, server, cli, dev, ci, deps or docs), then the task in a few words. Do not start with a verb."
+    },
+    "branchName": {
+      "instructions": "Use <type>/<area>-<short-description> in lowercase kebab-case. Types: feat, fix, docs, test, build, ci, deps. Example: feat/templates-default-values."
+    },
+    "commitMessage": {
+      "instructions": "Use <type>: <imperative summary> with one of the types feat, fix, docs, test, build, ci or deps. Keep the subject to 72 characters or fewer with no trailing period. Add a body only to explain why. Do not add attribution trailers."
+    },
+    "pullRequest": {
+      "instructions": "Use the same title style as commit subjects. In the body, state what changes and why, then how it was tested. List anything deliberately left out of scope. Do not add attribution footers."
+    }
+  }
+}

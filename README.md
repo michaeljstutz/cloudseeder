@@ -308,6 +308,8 @@ Merging a Dependabot PR runs CI; if green, the change ships on the next release.
 
 ## Development
 
+See [docs/development.md](./docs/development.md) for first-time setup and for running several worktrees at once.
+
 ```bash
 cargo fmt --all -- --check                # formatting
 cargo clippy --all-targets -- -D warnings # lints

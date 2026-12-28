@@ -16,6 +16,8 @@ Cargo.lock.bak
 # Environment / secrets
 .env
 .env.local
+.bindport.local.*
+bindport.local.*
 *.pem
 *.key
 

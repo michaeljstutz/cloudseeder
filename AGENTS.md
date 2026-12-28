@@ -62,13 +62,13 @@ Don't mutate state outside the working tree without being told to.
 ---
 
 ## Project Commands
-- Toolchain: `mise install` (pinned in `.mise.toml`; first checkout needs `mise trust`)
+- Setup and local ports: see `docs/development.md`
 - Build: `cargo build` (release: `cargo build --release`)
 - Test: `cargo test --all-targets --locked`
 - Coverage gate: 90% line coverage (CI-enforced via `cargo llvm-cov`). Raise it as tests grow; never lower without recording why.
 - Lint: `cargo clippy --all-targets -- -D warnings`
 - Format check: `cargo fmt --all -- --check`
-- Run: `cargo run` (reads `./cloudseeder.toml` if present; defaults otherwise)
+- Run: `bindport run server` (do not hardcode a port)
 
 ## Conventions
 - Config: `--config <PATH>` / `CLOUDSEEDER_CONFIG` selects the file (default `./cloudseeder.toml`, optional). Env overrides for file fields follow the `CLOUDSEEDER_<FIELD>` convention; add new ones for real deployment needs (Line 2 still applies).

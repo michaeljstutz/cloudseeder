@@ -1,0 +1,8 @@
+project = "cloudseeder"
+
+[[services]]
+name = "server"
+command = ["mise", "exec", "--", "cargo", "run", "--locked", "--"]
+args = ["--config", "dev/cloudseeder.toml"]
+health_url = "http://127.0.0.1:{port}/healthz"
+env.CLOUDSEEDER_ADDR = "127.0.0.1:{port}"
