@@ -71,7 +71,7 @@ Don't mutate state outside the working tree without being told to.
 - Run: `bindport run server` (do not hardcode a port)
 
 ## Conventions
-- Starting a branch or PR: see `docs/workflow.md`
+- Starting a branch or PR, or post-merge tasks: see `docs/workflow.md`
 - Config: `--config <PATH>` / `CLOUDSEEDER_CONFIG` selects the file (default `./cloudseeder.toml`, optional). Env overrides for file fields follow the `CLOUDSEEDER_<FIELD>` convention; add new ones for real deployment needs (Line 2 still applies).
 - CI uses SHA-pinned actions with `# vX.Y.Z` comments and digest-pinned Docker base images. Dependabot maintains both, but NOT `.mise.toml` (it can't parse it) or `jdx/mise-action`'s `version:` input: bump `rust`/`cargo-llvm-cov`/`actionlint` by hand, `mise outdated` lists them, and keep mise action versions in `ci.yml` and `release.yml` in lockstep. New actions/base images must follow the same form.
 - Versioning: `Cargo.toml` carries the last released version. Bumps are made by the `release.yml` workflow only — never by hand. `publish-nightly` builds with a synthetic `<next-patch>-nightly.YYYYMMDD.<run>` version, mutating manifests in the runner only.

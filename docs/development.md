@@ -56,4 +56,4 @@ Each worktree has its own `target` directory, which can reach several gigabytes.
 | `Config files ... are not trusted` | Review `.mise.toml`, then run `mise trust` in that checkout |
 | `Tool not installed for shim: cargo` | Run `./scripts/setup-worktree` |
 | The server has no port or the wrong one | Run `bindport doctor` and `bindport status` in that worktree |
-| `stale` entries in `bindport status` | Expected after Paseo stops a server. The next start reuses the port. Run `bindport clean` to remove entries for deleted worktrees |
+| `stale` entries in `bindport status` | Expected after Paseo stops a server. The next start reuses the port. To remove leftover entries, preview with `bindport clean --stale --dry-run` first, because it covers every project on the machine |
