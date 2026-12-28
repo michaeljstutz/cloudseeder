@@ -1,0 +1,5 @@
+#!/bin/sh
+# Paseo calls this with the service name and reads one port from stdout.
+set -eu
+bindport reserve "$1" >/dev/null
+exec bindport port "$1"

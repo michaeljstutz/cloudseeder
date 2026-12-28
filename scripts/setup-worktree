@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+
+# mise's paranoid mode does not extend trust to worktrees. Reuse the main
+# checkout's approval only when the config is byte-identical.
+is_trusted() { (cd "$1" && mise trust --show) | grep -q '/\.mise\.toml: trusted$'; }
+
+if ! is_trusted .; then
+    main=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+    if is_trusted "$main" && cmp -s "$main/.mise.toml" .mise.toml; then
+        mise trust .mise.toml
+    else
+        echo "setup-worktree: review .mise.toml, run 'mise trust' here, then rerun $0" >&2
+        exit 1
+    fi
+fi
+
+# mise install rewrites the lockfile, so keep any version that was already edited.
+if git diff --quiet -- mise.lock; then restore=1; else restore=; fi
+mise install
+if [ -n "$restore" ]; then git restore mise.lock; fi
+
+mise exec -- cargo fetch --locked
