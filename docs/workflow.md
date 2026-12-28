@@ -59,4 +59,31 @@ Builds compete for CPU and disk. Around three workspaces building at once is a r
 
 1. Run the format, lint and test commands listed in the README.
 2. Open the pull request as a draft. Say what changed, how it was tested, and what was left out.
-3. After it merges, delete the branch and archive the workspace, or run `git worktree remove`.
+3. After it merges, do the post-merge cleanup.
+
+## Post-merge cleanup
+
+A request to "do the post-merge tasks" covers these steps, for the merged pull request only:
+
+1. Confirm that the pull request is merged:
+
+   ```bash
+   gh pr view <number> --json state,headRefName
+   ```
+
+2. Run `git status --short` in its worktree. If anything is listed, stop and ask.
+3. Archive the Paseo workspace, or run `git worktree remove <path>`. Archiving also stops a running dev server, without a warning.
+4. In the main checkout, update `main` and delete the local branch:
+
+   ```bash
+   git switch main
+   git fetch --prune
+   git merge --ff-only origin/main
+   git branch -d <branch>
+   ```
+
+5. List what is left with `git worktree list` and `git branch -vv`. Report other branches marked `gone`, but do not delete them without asking.
+
+GitHub deletes the remote branch on merge. If `git branch -d` refuses, the branch has commits that are not in `main`. Report that instead of forcing it with `-D`.
+
+Leave BindPort's registry alone. It is shared by every project on the machine, and leftover entries do not hold ports.
